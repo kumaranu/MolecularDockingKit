@@ -28,9 +28,15 @@ def xyz_from_smiles(smiles: str, file_name: str | Path) -> None:
     mol = Chem.AddHs(mol)
 
     # Embed the molecule and optimize using the MMFF force field
-    if AllChem.EmbedMolecule(mol, useRandomCoords=True) != 0:
+    if (
+        AllChem.EmbedMolecule(mol, useRandomCoords=True)  # type: ignore[attr-defined]
+        != 0
+    ):
         raise ValueError(f"Could not embed molecule: {smiles!r}")
-    if AllChem.MMFFOptimizeMolecule(mol, maxIters=20) != 0:
+    if (
+        AllChem.MMFFOptimizeMolecule(mol, maxIters=20)  # type: ignore[attr-defined]
+        != 0
+    ):
         raise ValueError(f"Could not optimize molecule: {smiles!r}")
 
     # Write the molecule to an SD file

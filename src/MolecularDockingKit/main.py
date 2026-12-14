@@ -6,8 +6,8 @@ try:
     from .getSmilesFromFile import get_smiles_from_file
     from .xyzFromSmiles import xyz_from_smiles
 except ImportError:
-    from getSmilesFromFile import get_smiles_from_file
-    from xyzFromSmiles import xyz_from_smiles
+    from getSmilesFromFile import get_smiles_from_file  # type: ignore[no-redef]
+    from xyzFromSmiles import xyz_from_smiles  # type: ignore[no-redef]
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -28,8 +28,7 @@ def generate_docking_inputs() -> None:
 
     # Extract names and SMILES for all drug molecules
     mol_names, smiles = get_smiles_from_file(
-        PACKAGE_DIR / "drugs.txt",
-        PROJECT_ROOT / "moleculeLists",
+        PACKAGE_DIR / "drugs.txt", PROJECT_ROOT / "moleculeLists"
     )
 
     # Create a separate directory for docking calculations
@@ -49,12 +48,11 @@ def generate_docking_inputs() -> None:
         xyz_from_smiles(smiles[i], molecule_dir / mol_names[i])
 
         # Generate prm file using the loaded template
-        prm_content = template.replace('YYYYY', mol_names[i])
+        prm_content = template.replace("YYYYY", mol_names[i])
         (molecule_dir / f"{mol_names[i]}_rdock.prm").write_text(
-            prm_content,
-            encoding="utf-8",
+            prm_content, encoding="utf-8"
         )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     generate_docking_inputs()

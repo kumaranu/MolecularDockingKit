@@ -12,16 +12,8 @@ def test_load_molecules_returns_last_valid_ligand(
 ) -> None:
     ligand = object()
     enzyme = object()
-    monkeypatch.setattr(
-        combine.Chem,
-        "SDMolSupplier",
-        lambda _path: [object(), ligand],
-    )
-    monkeypatch.setattr(
-        combine.Chem.rdmolfiles,
-        "MolFromPDBFile",
-        lambda _path: enzyme,
-    )
+    monkeypatch.setattr(combine.Chem, "SDMolSupplier", lambda _path: [object(), ligand])
+    monkeypatch.setattr(combine.Chem.rdmolfiles, "MolFromPDBFile", lambda _path: enzyme)
 
     result = combine.load_molecules("ligand.sd", "enzyme.pdb")
 
@@ -41,15 +33,9 @@ def test_load_molecules_rejects_invalid_input(
     pdb_result: object | None,
     message: str,
 ) -> None:
+    monkeypatch.setattr(combine.Chem, "SDMolSupplier", lambda _path: supplier_result)
     monkeypatch.setattr(
-        combine.Chem,
-        "SDMolSupplier",
-        lambda _path: supplier_result,
-    )
-    monkeypatch.setattr(
-        combine.Chem.rdmolfiles,
-        "MolFromPDBFile",
-        lambda _path: pdb_result,
+        combine.Chem.rdmolfiles, "MolFromPDBFile", lambda _path: pdb_result
     )
 
     with pytest.raises(ValueError, match=message):
@@ -57,8 +43,7 @@ def test_load_molecules_rejects_invalid_input(
 
 
 def test_calculate_energy_uses_split_file_and_saves_results(
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     project_root = tmp_path / "project"
     package_dir = tmp_path / "package"
@@ -76,11 +61,7 @@ def test_calculate_energy_uses_split_file_and_saves_results(
 
     monkeypatch.setattr(combine, "PROJECT_ROOT", project_root)
     monkeypatch.setattr(combine, "PACKAGE_DIR", package_dir)
-    monkeypatch.setattr(
-        combine,
-        "load_molecules",
-        lambda *_args: (ligand, enzyme),
-    )
+    monkeypatch.setattr(combine, "load_molecules", lambda *_args: (ligand, enzyme))
     monkeypatch.setattr(combine.Chem, "CombineMols", lambda *_args: combined)
     monkeypatch.setattr(combine.Chem, "AddHs", lambda *_args, **_kwargs: combined)
     monkeypatch.setattr(combine.Chem.rdmolfiles, "MolToPDBFile", lambda *_args: None)
@@ -90,9 +71,7 @@ def test_calculate_energy_uses_split_file_and_saves_results(
         lambda molecule, **_kwargs: [(0, 10.0)] if molecule is combined else [(0, 3.0)],
     )
     monkeypatch.setattr(
-        combine.np,
-        "savetxt",
-        lambda path, values: saved.append((Path(path), values)),
+        combine.np, "savetxt", lambda path, values: saved.append((Path(path), values))
     )
 
     combine.calculate_energy("001")

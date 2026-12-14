@@ -11,6 +11,7 @@ from rdkit.Chem import AllChem
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 
+
 def calculate_energy(file_index: str) -> None:
     """
     Perform energy calculations for a list of drugs specified in the file indexed by `file_index`.
@@ -35,8 +36,7 @@ def calculate_energy(file_index: str) -> None:
     for ligand_name in mol_list:
         ligand_dir = input_dir / ligand_name
         m1, m2 = load_molecules(
-            ligand_dir / f"{ligand_name}_docking_out_sorted.sd",
-            enzyme_file,
+            ligand_dir / f"{ligand_name}_docking_out_sorted.sd", enzyme_file
         )
 
         # Generate the ligand + protein geometry
@@ -45,17 +45,21 @@ def calculate_energy(file_index: str) -> None:
         Chem.rdmolfiles.MolToPDBFile(combo, str(ligand_dir / "combo.pdb"))
 
         # Calculate the energy for the (ligand + protein) geometry
-        res = AllChem.MMFFOptimizeMoleculeConfs(combo, maxIters=0, numThreads=0)
+        res = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
+            combo, maxIters=0, numThreads=0
+        )
 
         # Calculate the energies for the ligand only geometry
-        res1 = AllChem.MMFFOptimizeMoleculeConfs(m1, maxIters=0, numThreads=0)
+        res1 = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
+            m1, maxIters=0, numThreads=0
+        )
 
         # Save the combined and ligand-only energies in a file
         np.savetxt(ligand_dir / "energies.txt", [res[0][1], res1[0][1]])
 
+
 def load_molecules(
-    ligand_file: str | Path,
-    enzyme_file: str | Path,
+    ligand_file: str | Path, enzyme_file: str | Path
 ) -> tuple[Chem.Mol, Chem.Mol]:
     """
     Load ligand and enzyme molecules from SD and PDB files, respectively.
@@ -76,6 +80,7 @@ def load_molecules(
     if m2 is None:
         raise ValueError(f"Could not load enzyme PDB: {enzyme_file}")
     return m1, m2
+
 
 # Example usage
 if __name__ == "__main__":

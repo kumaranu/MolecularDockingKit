@@ -19,4 +19,3 @@ if m is None:
 m = Chem.AddHs(m, addCoords=True)
 res = AllChem.MMFFOptimizeMoleculeConfs(m, maxIters=0, numThreads=0)
 np.savetxt(Path(__file__).resolve().parent / "energies.txt", [res[0][1]])
-

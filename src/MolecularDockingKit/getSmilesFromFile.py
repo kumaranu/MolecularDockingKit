@@ -6,8 +6,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def get_smiles_from_file(
-    file_name: str | Path,
-    molecule_lists_dir: str | Path | None = None,
+    file_name: str | Path, molecule_lists_dir: str | Path | None = None
 ) -> tuple[list[str], list[str]]:
     """
     Extracts smiles from the given file.
@@ -49,9 +48,6 @@ def get_smiles_from_file(
             )
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "fileList.txt").write_text(
-        "\n".join(mol_names),
-        encoding="utf-8",
-    )
+    (output_dir / "fileList.txt").write_text("\n".join(mol_names), encoding="utf-8")
 
     return mol_names, smiles

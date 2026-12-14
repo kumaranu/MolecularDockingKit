@@ -11,11 +11,7 @@ def test_get_smiles_from_file_preserves_working_directory(tmp_path: Path) -> Non
     input_path = tmp_path / "drugs.txt"
     output_dir = tmp_path / "moleculeLists"
     input_path.write_text(
-        "name smiles\n"
-        "molecule 1 CC\n"
-        "molecule/2 2 O\n"
-        "ignored TRUE\n",
-        encoding="utf-8",
+        "name smiles\nmolecule 1 CC\nmolecule/2 2 O\nignored TRUE\n", encoding="utf-8"
     )
     original_cwd = Path.cwd()
 

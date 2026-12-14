@@ -24,18 +24,18 @@ def calculate_binding_energy(mol_list: list[str], protein_energy: float) -> None
     for mol in mol_list:
         try:
             e_combined = np.loadtxt(input_dir / mol / "energies.txt")
-            _, binding_energy = calculate_energy_components(
-                e_combined,
-                protein_energy,
-            )
-            print(
+            _, binding_energy = calculate_energy_components(e_combined, protein_energy)
+            print(  # noqa: T201
                 f"{mol}, {e_combined[0]}, {e_combined[1]}, {protein_energy}, "
                 f"{binding_energy}, {binding_energy * 627.503}"
             )
         except (OSError, IndexError, ValueError) as e:
-            print(f"{mol} skipped due to error: {e}")
+            print(f"{mol} skipped due to error: {e}")  # noqa: T201
 
-def calculate_energy_components(e_combined: np.ndarray, e_protein: float) -> tuple[float, float]:
+
+def calculate_energy_components(
+    e_combined: np.ndarray, e_protein: float
+) -> tuple[float, float]:
     """
     Calculates the energy of the ligand and binding energy.
 
@@ -52,8 +52,9 @@ def calculate_energy_components(e_combined: np.ndarray, e_protein: float) -> tup
     binding_energy = ligand_energy - e_protein
     return ligand_energy, binding_energy
 
+
 # Example usage
 if __name__ == "__main__":
-    molList = ['mol1', 'mol2']  # Example list of molecules
+    molList = ["mol1", "mol2"]  # Example list of molecules
     proteinEnergy = 10.0  # Example protein energy
     calculate_binding_energy(molList, proteinEnergy)

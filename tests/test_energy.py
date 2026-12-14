@@ -1,17 +1,19 @@
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pytest
 
 from MolecularDockingKit import getEnergy
 
+if TYPE_CHECKING:
+    from pathlib import Path
+
 
 def test_calculate_energy_components() -> None:
     ligand_energy, binding_energy = getEnergy.calculate_energy_components(
-        np.array([10.0, 3.0]),
-        2.0,
+        np.array([10.0, 3.0]), 2.0
     )
 
     assert ligand_energy == pytest.approx(7.0)
@@ -19,17 +21,13 @@ def test_calculate_energy_components() -> None:
 
 
 @pytest.mark.parametrize("energies", [np.array([10.0]), np.array([10.0, 3.0, 1.0])])
-def test_calculate_energy_components_requires_two_values(
-    energies: np.ndarray,
-) -> None:
+def test_calculate_energy_components_requires_two_values(energies: np.ndarray) -> None:
     with pytest.raises(ValueError, match="exactly two"):
         getEnergy.calculate_energy_components(energies, 2.0)
 
 
 def test_calculate_binding_energy_reads_and_reports(
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(getEnergy, "PROJECT_ROOT", tmp_path)
     molecule_dir = tmp_path / "rDock_inputs" / "molecule"
@@ -45,9 +43,7 @@ def test_calculate_binding_energy_reads_and_reports(
 
 
 def test_calculate_binding_energy_skips_bad_input(
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(getEnergy, "PROJECT_ROOT", tmp_path)
     molecule_dir = tmp_path / "rDock_inputs" / "bad"

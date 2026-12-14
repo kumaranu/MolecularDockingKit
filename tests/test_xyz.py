@@ -1,10 +1,13 @@
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from MolecularDockingKit import xyzFromSmiles
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_xyz_from_smiles_writes_sd_file(tmp_path: Path) -> None:
@@ -22,10 +25,7 @@ def test_xyz_from_smiles_rejects_invalid_smiles(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     ("embed_result", "optimize_result", "message"),
-    [
-        (-1, 0, "Could not embed"),
-        (0, -1, "Could not optimize"),
-    ],
+    [(-1, 0, "Could not embed"), (0, -1, "Could not optimize")],
 )
 def test_xyz_from_smiles_rejects_geometry_failures(
     monkeypatch: pytest.MonkeyPatch,
@@ -35,9 +35,7 @@ def test_xyz_from_smiles_rejects_geometry_failures(
     message: str,
 ) -> None:
     monkeypatch.setattr(
-        xyzFromSmiles.AllChem,
-        "EmbedMolecule",
-        lambda *_args, **_kwargs: embed_result,
+        xyzFromSmiles.AllChem, "EmbedMolecule", lambda *_args, **_kwargs: embed_result
     )
     monkeypatch.setattr(
         xyzFromSmiles.AllChem,
