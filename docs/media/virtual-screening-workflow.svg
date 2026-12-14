@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title description">
+  <title id="title">MolecularDockingKit real-world virtual screening workflow</title>
+  <desc id="description">A drug catalog and a 3SXR BMX kinase target are prepared, screened with rDock, scored, evaluated with MMFF energies, ranked, and prioritized for follow-up.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="820" rx="24" fill="#f8fafc"/>
+  <text x="700" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">MolecularDockingKit: real-world virtual screening</text>
+  <text x="700" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#475569">Screen a drug catalog against a kinase target and prioritize candidates</text>
+
+  <g filter="url(#shadow)">
+    <rect x="65" y="160" width="250" height="165" rx="18" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="65" y="330" width="250" height="110" rx="18" fill="#ffffff" stroke="#a78bfa" stroke-width="3"/>
+    <rect x="390" y="160" width="250" height="110" rx="18" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="390" y="330" width="250" height="110" rx="18" fill="#ffffff" stroke="#a78bfa" stroke-width="3"/>
+    <rect x="715" y="160" width="250" height="110" rx="18" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>
+    <rect x="715" y="330" width="250" height="110" rx="18" fill="#ffffff" stroke="#a78bfa" stroke-width="3"/>
+    <rect x="1040" y="245" width="295" height="110" rx="18" fill="#0f172a" stroke="#0f172a" stroke-width="3"/>
+  </g>
+
+  <text x="190" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">CANDIDATE LIBRARY</text>
+  <text x="190" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">drugs.txt</text>
+  <text x="190" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">1,691 entries • 1,564 with SMILES</text>
+  <text x="190" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">EXAMPLES</text>
+  <text x="190" y="303" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">Abacavir • Acamprosate</text>
+  <text x="190" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#475569">Acetaminophen • Dasatinib</text>
+
+  <text x="190" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">TARGET PROTEIN</text>
+  <text x="190" y="398" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">BMX kinase</text>
+  <text x="190" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">3SXR, dasatinib removed</text>
+
+  <text x="515" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">PARSE INPUTS</text>
+  <text x="515" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Names + SMILES</text>
+  <text x="515" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Select usable candidates</text>
+
+  <text x="515" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">PREPARE RECEPTOR</text>
+  <text x="515" y="398" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">PDB to MOL2</text>
+  <text x="515" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Open Babel</text>
+
+  <text x="840" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">GENERATE CONFORMERS</text>
+  <text x="840" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">3D ligands</text>
+  <text x="840" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">RDKit + MMFF</text>
+
+  <text x="840" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">DOCKING INPUTS</text>
+  <text x="840" y="398" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">rDock parameters</text>
+  <text x="840" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Per-molecule directories</text>
+
+  <text x="1187" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#7dd3fc">VIRTUAL SCREENING</text>
+  <text x="1187" y="321" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">rDock</text>
+  <text x="1187" y="347" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#cbd5e1">Dock and score candidates</text>
+
+  <path d="M315 215 H390" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M315 385 H390" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M640 215 H715" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M640 385 H715" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M965 215 C1010 215, 1005 275, 1040 275" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M965 385 C1010 385, 1005 325, 1040 325" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="65" y="545" width="250" height="110" rx="18" fill="#ffffff" stroke="#22c55e" stroke-width="3"/>
+    <rect x="390" y="545" width="250" height="110" rx="18" fill="#ffffff" stroke="#22c55e" stroke-width="3"/>
+    <rect x="715" y="545" width="250" height="110" rx="18" fill="#ffffff" stroke="#22c55e" stroke-width="3"/>
+    <rect x="1040" y="545" width="295" height="110" rx="18" fill="#ffffff" stroke="#22c55e" stroke-width="3"/>
+  </g>
+
+  <text x="190" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d">OUTPUT 1</text>
+  <text x="190" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Docking scores</text>
+  <text x="190" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Rank by rDock SCORE</text>
+
+  <text x="515" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d">OUTPUT 2</text>
+  <text x="515" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Ligand + protein</text>
+  <text x="515" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Combined geometries</text>
+
+  <text x="840" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d">ENERGY ESTIMATE</text>
+  <text x="840" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">MMFF energies</text>
+  <text x="840" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Estimate binding energy</text>
+
+  <text x="1187" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d">DECISION SUPPORT</text>
+  <text x="1187" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a">Prioritize candidates</text>
+  <text x="1187" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Follow-up requires validation</text>
+
+  <path d="M1187 355 V510 C1187 520, 190 520, 190 545" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M1187 355 V510 C1187 520, 515 520, 515 545" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M640 600 H715" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M965 600 H1040" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M315 600 C350 600, 1005 600, 1040 600" fill="none" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="700" y="748" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#64748b">Computational triage only — experimental validation is still required</text>
+</svg>

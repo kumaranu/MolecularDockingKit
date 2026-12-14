@@ -24,7 +24,8 @@ The repository includes a real-world virtual screening case rather than only a
 toy example:
 
 - [`drugs.txt`](src/MolecularDockingKit/drugs.txt) contains 1,691 generic drug
-  entries, many with SMILES strings, including dasatinib.
+  entries, with 1,564 rows containing SMILES strings. The image shows a
+  representative subset: Abacavir, Acamprosate, Acetaminophen, and dasatinib.
 - [`3sxr_dasatinib_removed.pdb`](src/MolecularDockingKit/3sxr_dasatinib_removed.pdb)
   contains the BMX kinase target from [RCSB PDB 3SXR](https://www.rcsb.org/structure/3SXR)
   with its original dasatinib ligand removed.
@@ -33,20 +34,7 @@ The intended workflow is to screen the candidate drug library against the
 kinase target, rank the candidates by docking score and estimated binding
 energy, and prioritize compounds for further investigation.
 
-```mermaid
-flowchart LR
-    A["Drug catalog<br/>drugs.txt"] --> B["Parse names and SMILES"]
-    B --> C["Generate 3D ligand conformers"]
-    D["BMX kinase target<br/>3SXR, dasatinib removed"] --> E["Prepare receptor"]
-    C --> F["rDock virtual screening"]
-    E --> F
-    F --> G["Docking scores"]
-    F --> H["Ligand + protein geometries"]
-    H --> I["MMFF energy calculations"]
-    G --> J["Rank candidates"]
-    I --> J
-    J --> K["Prioritize compounds for follow-up"]
-```
+![MolecularDockingKit real-world virtual screening workflow](docs/media/virtual-screening-workflow.svg)
 
 This example is a computational triage workflow, not proof that a top-ranked
 compound is active. Experimental validation is still required. The full
