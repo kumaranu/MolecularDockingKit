@@ -1,9 +1,13 @@
-import numpy as np
+from __future__ import annotations
+
+# pyright: reportAttributeAccessIssue=false
+from pathlib import Path
+
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
 
-def xyz_from_smiles(smiles: str, file_name: str) -> None:
+def xyz_from_smiles(smiles: str, file_name: str | Path) -> None:
     """
     Generates the xyz coordinates for molecules using SMILES.
 
@@ -17,18 +21,22 @@ def xyz_from_smiles(smiles: str, file_name: str) -> None:
 
     # Convert SMILES to RDKit molecule object
     mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"Invalid SMILES string: {smiles!r}")
 
     # Add hydrogen atoms to the molecule
     mol = Chem.AddHs(mol)
 
     # Embed the molecule and optimize using the MMFF force field
-    AllChem.EmbedMolecule(mol, useRandomCoords=True)
-    try:
-        AllChem.MMFFOptimizeMolecule(mol, maxIters=20)
+    if AllChem.EmbedMolecule(mol, useRandomCoords=True) != 0:
+        raise ValueError(f"Could not embed molecule: {smiles!r}")
+    if AllChem.MMFFOptimizeMolecule(mol, maxIters=20) != 0:
+        raise ValueError(f"Could not optimize molecule: {smiles!r}")
 
-        # Write the molecule to an SD file
-        writer = Chem.rdmolfiles.SDWriter(file_name + '.sd')
+    # Write the molecule to an SD file
+    output_path = Path(file_name).with_suffix(".sd")
+    writer = Chem.rdmolfiles.SDWriter(str(output_path))
+    try:
         writer.write(mol)
-    except:
-        print('Skipping ', file_name)
-        return
+    finally:
+        writer.close()

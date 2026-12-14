@@ -1,5 +1,11 @@
-import os
+from __future__ import annotations
+
+from pathlib import Path
+
 import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 def calculate_binding_energy(mol_list: list[str], protein_energy: float) -> None:
     """
@@ -14,27 +20,20 @@ def calculate_binding_energy(mol_list: list[str], protein_energy: float) -> None
     Returns:
         None
     """
-    # Change directory to moleculeLists to access fileList.txt
-    os.chdir('../../moleculeLists')
-    mol_list = open('fileList.txt', 'r').readlines()
-    mol_list = [mol.strip() for mol in mol_list]
-    os.chdir('../../../')
-
-    e_protein = np.loadtxt('energy_protein/energies.txt')
-
-    os.chdir('rDock_inputs')
+    input_dir = PROJECT_ROOT / "rDock_inputs"
     for mol in mol_list:
-        os.chdir(mol)
         try:
-            e_combined = np.loadtxt('energies.txt')
-            ligand_energy, binding_energy = calculate_energy_components(e_combined, e_protein)
-            print(f"{mol}, {e_combined[0]}, {e_combined[1]}, {e_protein}, {binding_energy}, {binding_energy * 627.503}")
-            os.chdir('../../../')
-        except Exception as e:
-            os.chdir('../../../')
+            e_combined = np.loadtxt(input_dir / mol / "energies.txt")
+            _, binding_energy = calculate_energy_components(
+                e_combined,
+                protein_energy,
+            )
+            print(
+                f"{mol}, {e_combined[0]}, {e_combined[1]}, {protein_energy}, "
+                f"{binding_energy}, {binding_energy * 627.503}"
+            )
+        except (OSError, IndexError, ValueError) as e:
             print(f"{mol} skipped due to error: {e}")
-            continue
-    os.chdir('../../../')
 
 def calculate_energy_components(e_combined: np.ndarray, e_protein: float) -> tuple[float, float]:
     """
@@ -47,6 +46,8 @@ def calculate_energy_components(e_combined: np.ndarray, e_protein: float) -> tup
     Returns:
         Tuple containing ligand energy and binding energy.
     """
+    if e_combined.size != 2:
+        raise ValueError("Expected exactly two combined energies")
     ligand_energy = e_combined[0] - e_combined[1]
     binding_energy = ligand_energy - e_protein
     return ligand_energy, binding_energy

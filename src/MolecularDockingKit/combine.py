@@ -1,8 +1,15 @@
-import os
+from __future__ import annotations
+
+# pyright: reportAttributeAccessIssue=false
 import sys
+from pathlib import Path
+
+import numpy as np
 from rdkit import Chem
 from rdkit.Chem import AllChem
-import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PACKAGE_DIR = Path(__file__).resolve().parent
 
 def calculate_energy(file_index: str) -> None:
     """
@@ -14,19 +21,28 @@ def calculate_energy(file_index: str) -> None:
     Returns:
         None
     """
-    mol_list = open(f'moleculeLists/fiveSplits/file{file_index}.txt', 'r').readlines()
-    mol_list = [mol.strip() for mol in mol_list]
-    enzyme_file = '../../3sxr_dasatinib_removed.pdb'
+    mol_list_path = (
+        PROJECT_ROOT / "moleculeLists" / "fiveSplits" / f"file{file_index}.txt"
+    )
+    mol_list = [
+        molecule.strip()
+        for molecule in mol_list_path.read_text(encoding="utf-8").splitlines()
+        if molecule.strip()
+    ]
+    enzyme_file = PACKAGE_DIR / "3sxr_dasatinib_removed.pdb"
+    input_dir = PROJECT_ROOT / "rDock_inputs"
 
-    os.chdir('rDock_inputs/')
     for ligand_name in mol_list:
-        os.chdir(ligand_name)
-        m1, m2 = load_molecules(ligand_name, enzyme_file)
+        ligand_dir = input_dir / ligand_name
+        m1, m2 = load_molecules(
+            ligand_dir / f"{ligand_name}_docking_out_sorted.sd",
+            enzyme_file,
+        )
 
         # Generate the ligand + protein geometry
         combo = Chem.CombineMols(m1, m2)
         combo = Chem.AddHs(combo, addCoords=True)
-        Chem.rdmolfiles.MolToPDBFile(combo, 'combo.pdb')
+        Chem.rdmolfiles.MolToPDBFile(combo, str(ligand_dir / "combo.pdb"))
 
         # Calculate the energy for the (ligand + protein) geometry
         res = AllChem.MMFFOptimizeMoleculeConfs(combo, maxIters=0, numThreads=0)
@@ -34,12 +50,13 @@ def calculate_energy(file_index: str) -> None:
         # Calculate the energies for the ligand only geometry
         res1 = AllChem.MMFFOptimizeMoleculeConfs(m1, maxIters=0, numThreads=0)
 
-        # Save the energies for the (ligand + protein) and the ligand only geometry in a file
-        np.savetxt('energies.txt', [res[0][1], res1[0][1]])
-        os.chdir('../../../')
-    os.chdir('../../../')
+        # Save the combined and ligand-only energies in a file
+        np.savetxt(ligand_dir / "energies.txt", [res[0][1], res1[0][1]])
 
-def load_molecules(ligand_name: str, enzyme_file: str) -> tuple[Chem.Mol, Chem.Mol]:
+def load_molecules(
+    ligand_file: str | Path,
+    enzyme_file: str | Path,
+) -> tuple[Chem.Mol, Chem.Mol]:
     """
     Load ligand and enzyme molecules from SD and PDB files, respectively.
 
@@ -50,10 +67,14 @@ def load_molecules(ligand_name: str, enzyme_file: str) -> tuple[Chem.Mol, Chem.M
     Returns:
         Tuple containing the ligand and enzyme molecules.
     """
-    suppl = Chem.SDMolSupplier(f'{ligand_name}_docking_out_sorted.sd')
-    mols = [x for x in suppl]
+    suppl = Chem.SDMolSupplier(str(ligand_file))
+    mols = list(suppl)
+    if not mols or mols[-1] is None:
+        raise ValueError(f"No valid molecule found in {ligand_file}")
     m1 = mols[-1]
-    m2 = Chem.rdmolfiles.MolFromPDBFile(enzyme_file)
+    m2 = Chem.rdmolfiles.MolFromPDBFile(str(enzyme_file))
+    if m2 is None:
+        raise ValueError(f"Could not load enzyme PDB: {enzyme_file}")
     return m1, m2
 
 # Example usage
