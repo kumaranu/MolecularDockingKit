@@ -38,10 +38,27 @@ energy, and prioritize compounds for further investigation.
 
 ### 3D target image
 
-The image below is a static 3D projection of the actual Cα backbone from the
-bundled 3SXR BMX kinase PDB, with the original dasatinib ligand removed.
+The image below is a ribbon-style static 3D projection of the 3SXR BMX kinase.
+Blue sections are helices, green sections are beta sheets, gray sections are
+loops, and the orange marker shows the ATP-binding pocket. The bundled PDB has
+the original dasatinib ligand removed.
 
-![3D BMX kinase backbone from 3SXR](docs/media/bmx-kinase-3d.png)
+![Ribbon-style 3D BMX kinase from 3SXR](docs/media/bmx-kinase-3d.png)
+
+### Active-site close-up
+
+The close-up uses the original 3SXR co-crystal structure to show dasatinib in
+the ATP-binding cleft. The 13 chain-A pocket residues shown here come from the
+PDB `SITE` record:
+
+- **Thr489** is the gatekeeper residue that helps control access to the pocket.
+- **Met490** is a hinge-region residue involved in the kinase's ligand-binding
+  interface.
+- **Lys445** is a conserved catalytic lysine that helps position ATP and
+  ATP-competitive ligands.
+- **Phe555** contributes a hydrophobic part of the pocket.
+
+![Zoomed 3D active-site details for 3SXR BMX kinase](docs/media/bmx-active-site-zoom.png)
 
 ### Small-molecule candidate sheet
 
