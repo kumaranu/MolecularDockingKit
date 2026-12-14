@@ -36,3 +36,8 @@ def test_generate_docking_inputs_creates_prm_and_coordinates(
     assert (molecule_dir / "molecule_rdock.prm").read_text(
         encoding="utf-8"
     ) == "name=molecule"
+    report = (project_root / "moleculeLists" / "drug_properties.csv").read_text(
+        encoding="utf-8"
+    )
+    assert "name,molecular_weight" in report
+    assert "molecule," in report

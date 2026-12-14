@@ -3,9 +3,14 @@ from __future__ import annotations
 from pathlib import Path
 
 try:
+    from .drug_properties import DrugProperties, filter_drug_candidates
     from .getSmilesFromFile import get_smiles_from_file
     from .xyzFromSmiles import xyz_from_smiles
 except ImportError:
+    from drug_properties import (  # type: ignore[no-redef]
+        DrugProperties,
+        filter_drug_candidates,
+    )
     from getSmilesFromFile import get_smiles_from_file  # type: ignore[no-redef]
     from xyzFromSmiles import xyz_from_smiles  # type: ignore[no-redef]
 
@@ -19,6 +24,7 @@ def generate_docking_inputs(
     prm_template: str | Path | None = None,
     output_dir: str | Path | None = None,
     molecule_lists_dir: str | Path | None = None,
+    apply_drug_likeness_filter: bool = True,
 ) -> None:
     """
     Generates the xyz coordinates and rDock inputs for drug molecules.
@@ -40,7 +46,26 @@ def generate_docking_inputs(
         if molecule_lists_dir is not None
         else PROJECT_ROOT / "moleculeLists"
     )
-    mol_names, smiles = get_smiles_from_file(drugs_path, molecule_lists_path)
+    all_names, smiles = get_smiles_from_file(drugs_path, molecule_lists_path)
+    mol_names = all_names
+    properties: list[DrugProperties] = []
+    if apply_drug_likeness_filter:
+        mol_names, smiles, properties = filter_drug_candidates(mol_names, smiles)
+        molecule_lists_path.mkdir(parents=True, exist_ok=True)
+        report_lines = [
+            "name,molecular_weight,logp,hbd,hba,tpsa,rotatable_bonds,"
+            "lipinski_violations,passes_lipinski"
+        ]
+        report_lines.extend(
+            f"{name},{prop.molecular_weight:.3f},{prop.logp:.3f},"
+            f"{prop.hbd},{prop.hba},{prop.tpsa:.3f},"
+            f"{prop.rotatable_bonds},{prop.lipinski_violations},"
+            f"{prop.passes_lipinski}"
+            for name, prop in zip(all_names, properties)
+        )
+        (molecule_lists_path / "drug_properties.csv").write_text(
+            "\n".join(report_lines), encoding="utf-8"
+        )
 
     # Create a separate directory for docking calculations
     docking_output_dir = (

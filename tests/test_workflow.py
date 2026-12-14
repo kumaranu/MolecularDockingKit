@@ -71,5 +71,5 @@ def test_run_workflow_uses_parameterized_paths(monkeypatch, tmp_path: Path) -> N
     assert scores == [("molecule", -8.0)]
     assert calls[0] == (
         "generate",
-        (drugs_file, prm_template, output_dir, molecule_lists_dir),
+        (drugs_file, prm_template, output_dir, molecule_lists_dir, True),
     )
