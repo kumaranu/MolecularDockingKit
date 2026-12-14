@@ -34,6 +34,9 @@ jobs:
 
       - name: Build documentation
         run: mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+          DISABLE_MKDOCS_2_WARNING: "true"
 
       - name: Deploy documentation
         if: github.event_name == 'push'
