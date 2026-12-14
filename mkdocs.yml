@@ -9,6 +9,7 @@ not_in_nav: |
 nav:
   - Home: index.md
   - Workflow: workflow.md
+  - Results: results.md
   - Examples: examples.md
   - API Reference: reference/
 

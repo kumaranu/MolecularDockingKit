@@ -43,6 +43,9 @@ Ranked candidate shortlist
 - `moleculeLists/drug_properties.csv` with RDKit descriptors.
 - `all_scores.txt` with ranked docking scores.
 
+For a detailed explanation of report fields and scientific interpretation,
+see the [results guide](results.md).
+
 ## Interpretation
 
 Docking scores rank poses within the selected force-field and receptor
