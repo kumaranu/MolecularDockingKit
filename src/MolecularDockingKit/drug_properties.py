@@ -22,6 +22,7 @@ class DrugProperties:
 
 
 def calculate_drug_properties(smiles: str) -> DrugProperties:
+    """Calculate RDKit descriptors and Lipinski Rule-of-Five violations."""
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise ValueError(f"Invalid SMILES string: {smiles!r}")
@@ -48,6 +49,7 @@ def calculate_drug_properties(smiles: str) -> DrugProperties:
 def filter_drug_candidates(
     mol_names: list[str], smiles: list[str]
 ) -> tuple[list[str], list[str], list[DrugProperties]]:
+    """Return Lipinski-pass candidates and properties for every input."""
     filtered_names: list[str] = []
     filtered_smiles: list[str] = []
     properties: list[DrugProperties] = []
