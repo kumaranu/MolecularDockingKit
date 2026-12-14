@@ -53,8 +53,10 @@ def generate_docking_inputs(
         mol_names, smiles, properties = filter_drug_candidates(mol_names, smiles)
         molecule_lists_path.mkdir(parents=True, exist_ok=True)
         report_lines = [
-            "name,molecular_weight,logp,hbd,hba,tpsa,rotatable_bonds,"
-            "lipinski_violations,passes_lipinski"
+            (
+                "name,molecular_weight,logp,hbd,hba,tpsa,rotatable_bonds,"
+                "lipinski_violations,passes_lipinski"
+            )
         ]
         report_lines.extend(
             f"{name},{prop.molecular_weight:.3f},{prop.logp:.3f},"
