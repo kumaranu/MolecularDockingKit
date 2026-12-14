@@ -27,6 +27,9 @@ classifiers = [
 requires-python = ">=3.9, <3.13"
 dependencies = ["numpy", "rdkit"]
 
+[project.scripts]
+molecular-docking-kit = "MolecularDockingKit.workflow:main"
+
 [project.optional-dependencies]
 dev = [
     "black>=24.0.0",
@@ -51,7 +54,7 @@ documentation = "https://quantum-accelerators.github.io/MolecularDockingKit/"
 changelog = "https://github.com/Quantum-Accelerators/MolecularDockingKit/blob/main/CHANGELOG.md"
 
 [tool.setuptools.package-data]
-MolecularDockingKit = ["py.typed"]
+MolecularDockingKit = ["py.typed", "examples/cases.json"]
 
 [tool.pyright]
 include = ["src/MolecularDockingKit", "tests"]

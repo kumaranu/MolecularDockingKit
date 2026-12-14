@@ -6,17 +6,13 @@ MolecularDockingKit is a Python tool designed for molecular docking computations
 
 The repository contains scripts and supplementary files necessary for running molecular docking simulations and analyzing the output data. Below is a brief overview of the main components:
 
-- **Main Script**: `make.bash`
+- **Main Script**: `MolecularDockingKit.workflow`
 - **Supplementary Scripts**:
   - `main.py`
   - `getSmilesFromFile.py`
   - `xyzFromSmiles.py`
-  - `getScores.tcsh`
-  - `call_combine.tcsh`
   - `combine.py`
-  - `run.slurm` (inside the `energy_protein` directory)
   - `getEnergy.py`
-  - `run_template.slurm`
 
 ## Real-world example: virtual screening against a kinase
 
@@ -69,24 +65,45 @@ SMILES strings.
 ![20 small-molecule candidates from drugs.txt](docs/media/small-molecule-candidates.png)
 
 This example is a computational triage workflow, not proof that a top-ranked
-compound is active. Experimental validation is still required. The full
-`make.bash` workflow additionally requires rDock, Open Babel, rDock parameter
-templates (`prm-template.prm` and `dock.prm`), and, for the parallel energy
-stage, a SLURM environment.
+compound is active. Experimental validation is still required. The Python
+workflow additionally requires rDock, Open Babel, and rDock parameter templates
+(`prm-template.prm` and `dock.prm`).
 
 ## Usage
 
 To use MolecularDockingKit, follow these steps:
 
 1. Prepare input files:
-   - Create a `drugs.txt` file containing initial data.
-   - Obtain a `3sxr_dasatinib_removed.pdb` file representing the protein without dasatinib.
-   - Set up a directory named `energy_protein` with a `run.py` script for submitting protein jobs.
-   - Provide a template file named `prm-template.prm` for the prm input file used in docking calculations.
+   - Create a `drugs.txt` file containing molecule names and SMILES strings.
+   - Obtain a receptor PDB file for the protein target.
+   - Provide `prm-template.prm` and `dock.prm` rDock parameter files.
 
-2. Execute the main script `make.bash` to initiate the docking computations.
+2. Run the Python workflow:
 
-3. Follow the instructions provided in the comments of each script to understand their specific functions and requirements.
+   ```bash
+   molecular-docking-kit \
+     --drugs-file drugs.txt \
+     --receptor-pdb 3sxr_dasatinib_removed.pdb \
+     --prm-template prm-template.prm \
+     --dock-prm dock.prm
+   ```
+
+3. The workflow converts the receptor, prepares ligand inputs, runs rDock,
+   extracts scores, calculates energies, and writes `all_scores.txt`.
+
+## Additional online examples
+
+The package includes ten RCSB/PubChem example configurations in
+[`cases.json`](src/MolecularDockingKit/examples/cases.json). Each case pairs a
+PDB protein structure with a PubChem drug identifier and SMILES.
+
+Download all ten example directories with:
+
+```bash
+python -m MolecularDockingKit.examples.cases --output-dir examples/cases
+```
+
+The downloader writes each case's receptor PDB and a one-drug `drugs.txt` file.
 
 ## Contributing
 

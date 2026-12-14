@@ -7,7 +7,9 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
-def calculate_binding_energy(mol_list: list[str], protein_energy: float) -> None:
+def calculate_binding_energy(
+    mol_list: list[str], protein_energy: float, *, input_dir: str | Path | None = None
+) -> None:
     """
     Extracts the energies for the three components required in the binding energy calculations,
     which are (protein + ligand), protein, and ligand energies. It calculates the binding energies
@@ -20,10 +22,12 @@ def calculate_binding_energy(mol_list: list[str], protein_energy: float) -> None
     Returns:
         None
     """
-    input_dir = PROJECT_ROOT / "rDock_inputs"
+    docking_input_dir = (
+        Path(input_dir) if input_dir is not None else PROJECT_ROOT / "rDock_inputs"
+    )
     for mol in mol_list:
         try:
-            e_combined = np.loadtxt(input_dir / mol / "energies.txt")
+            e_combined = np.loadtxt(docking_input_dir / mol / "energies.txt")
             _, binding_energy = calculate_energy_components(e_combined, protein_energy)
             print(  # noqa: T201
                 f"{mol}, {e_combined[0]}, {e_combined[1]}, {protein_energy}, "
