@@ -36,6 +36,21 @@ energy, and prioritize compounds for further investigation.
 
 ![MolecularDockingKit real-world virtual screening workflow](docs/media/virtual-screening-workflow.svg)
 
+### 3D target image
+
+The image below is a static 3D projection of the actual Cα backbone from the
+bundled 3SXR BMX kinase PDB, with the original dasatinib ligand removed.
+
+![3D BMX kinase backbone from 3SXR](docs/media/bmx-kinase-3d.png)
+
+### Small-molecule candidate sheet
+
+The catalog can supply a large library of small-molecule candidates. This sheet
+shows 20 representatives as 2D structures generated directly from the bundled
+SMILES strings.
+
+![20 small-molecule candidates from drugs.txt](docs/media/small-molecule-candidates.png)
+
 This example is a computational triage workflow, not proof that a top-ranked
 compound is active. Experimental validation is still required. The full
 `make.bash` workflow additionally requires rDock, Open Babel, rDock parameter
