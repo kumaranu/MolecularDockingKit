@@ -30,7 +30,36 @@ The intended workflow is to screen the candidate drug library against the
 kinase target, rank the candidates by docking score and estimated binding
 energy, and prioritize compounds for further investigation.
 
-![MolecularDockingKit real-world virtual screening workflow](docs/media/virtual-screening-workflow.svg)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/media/virtual-screening-preparation.svg" alt="Prepare and dock workflow">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/media/virtual-screening-analysis.svg" alt="Analyze and prioritize workflow">
+    </td>
+  </tr>
+</table>
+
+### Drug-likeness triage
+
+The workflow now includes a lightweight, RDKit-based Lipinski triage stage
+before docking. It calculates molecular weight, logP, hydrogen-bond donors,
+hydrogen-bond acceptors, TPSA, and rotatable bonds, then allows at most one
+Lipinski Rule-of-Five violation.
+
+The report is written to `moleculeLists/drug_properties.csv`. This is a
+filtering aid, not an ADMET or toxicity prediction. A complete drug-discovery
+pipeline would additionally need:
+
+- ADMET and pharmacokinetic prediction
+- Off-target and selectivity assessment
+- Toxicity and PAINS alerts
+- Synthetic accessibility and medicinal-chemistry review
+- Experimental validation
+
+These later stages require either external models/databases or experimental
+data and are not represented as facts by the current docking scores.
 
 ### 3D target image
 
@@ -90,6 +119,7 @@ To use MolecularDockingKit, follow these steps:
 
 3. The workflow converts the receptor, prepares ligand inputs, runs rDock,
    extracts scores, calculates energies, and writes `all_scores.txt`.
+   Add `--skip-drug-likeness-filter` to keep every valid SMILES candidate.
 
 ## Additional online examples
 

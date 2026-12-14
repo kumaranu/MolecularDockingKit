@@ -114,8 +114,15 @@ def run_workflow(
     output_dir: Path,
     molecule_lists_dir: Path,
     runs: int = 10,
+    apply_drug_likeness_filter: bool = True,
 ) -> list[tuple[str, float]]:
-    generate_docking_inputs(drugs_file, prm_template, output_dir, molecule_lists_dir)
+    generate_docking_inputs(
+        drugs_file,
+        prm_template,
+        output_dir,
+        molecule_lists_dir,
+        apply_drug_likeness_filter,
+    )
     receptor_mol2 = output_dir.parent / "receptorFile.mol2"
     prepare_receptor(receptor_pdb, receptor_mol2)
     run_rdock(
@@ -146,6 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", type=Path, default=Path("rDock_inputs"))
     parser.add_argument("--molecule-list-dir", type=Path, default=Path("moleculeLists"))
     parser.add_argument("--runs", type=int, default=10)
+    parser.add_argument("--skip-drug-likeness-filter", action="store_true")
     return parser
 
 
@@ -159,6 +167,7 @@ def main() -> None:
         output_dir=args.output_dir,
         molecule_lists_dir=args.molecule_list_dir,
         runs=args.runs,
+        apply_drug_likeness_filter=not args.skip_drug_likeness_filter,
     )
     output = "\n".join(f"{name} {score:.6f}" for name, score in scores)
     (args.output_dir.parent / "all_scores.txt").write_text(output, encoding="utf-8")
