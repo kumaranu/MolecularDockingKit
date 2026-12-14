@@ -2,6 +2,8 @@
 
 MolecularDockingKit is a Python tool designed for molecular docking computations. It provides a simple and efficient way to perform docking simulations and analyze the results.
 
+**[Read the full documentation and API reference](https://kumaranu.github.io/MolecularDockingKit/)**
+
 ## Overview
 
 The repository contains scripts and supplementary files necessary for running molecular docking simulations and analyzing the output data. Below is a brief overview of the main components:
@@ -141,7 +143,7 @@ Contributions to MolecularDockingKit are welcome! If you encounter any issues or
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [BSD 3-Clause License](LICENSE.md).
 
 ## Author
 Anup Kumar

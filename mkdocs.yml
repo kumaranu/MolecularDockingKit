@@ -1,19 +1,18 @@
 site_name: MolecularDockingKit
-site_author: YourName
+site_author: Anup Kumar
 site_description: >-
-  This is the MolecularDockingKit package!
+  Python molecular-docking workflow with RDKit preparation, rDock screening,
+  energy analysis, and reproducible drug-discovery examples.
+site_url: https://kumaranu.github.io/MolecularDockingKit/
+not_in_nav: |
+  example_docs/**
 nav:
   - Home: index.md
-  - Overview:
-      - example_docs/intro/why.md
-      - example_docs/intro/resources.md
-  - Code Documentation: reference/ # keep me!
-  - About:
-      - example_docs/about/changelog.md
-      - example_docs/about/conduct.md
-      - example_docs/about/license.md
+  - Workflow: workflow.md
+  - Examples: examples.md
+  - API Reference: reference/
 
-repo_url: https://github.com/Quantum-Accelerators/MolecularDockingKit/
+repo_url: https://github.com/kumaranu/MolecularDockingKit/
 edit_uri: blob/main/docs/
 
 theme:
@@ -85,9 +84,6 @@ plugins:
       default_handler: python
       handlers:
         python:
-          import:
-            - https://docs.python.org/3/objects.inv
-            - https://numpy.org/doc/stable/objects.inv
           options:
             docstring_style: numpy
             docstring_section_style: list

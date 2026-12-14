@@ -13,6 +13,7 @@ from .main import generate_docking_inputs
 
 
 def prepare_receptor(receptor_pdb: Path, receptor_mol2: Path) -> None:
+    """Convert a receptor PDB to MOL2 with Open Babel."""
     receptor_mol2.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["babel", "-ipdb", str(receptor_pdb), "-omol2", str(receptor_mol2)], check=True
@@ -22,6 +23,7 @@ def prepare_receptor(receptor_pdb: Path, receptor_mol2: Path) -> None:
 def run_rdock(
     *, input_dir: Path, receptor_mol2: Path, dock_prm: Path, runs: int = 10
 ) -> None:
+    """Run rbcavity/rbdock for every molecule directory and sort poses."""
     for molecule_dir in sorted(path for path in input_dir.iterdir() if path.is_dir()):
         molecule_name = molecule_dir.name
         prm_file = molecule_dir / f"{molecule_name}_rdock.prm"
@@ -67,6 +69,7 @@ def run_rdock(
 
 
 def extract_scores(input_dir: Path) -> list[tuple[str, float]]:
+    """Read the best rDock score from every molecule directory."""
     scores: list[tuple[str, float]] = []
     for molecule_dir in sorted(path for path in input_dir.iterdir() if path.is_dir()):
         output = molecule_dir / f"{molecule_dir.name}_docking_out_sorted.sd"
@@ -83,6 +86,7 @@ def extract_scores(input_dir: Path) -> list[tuple[str, float]]:
 def split_molecule_list(
     molecule_names: list[str], split_dir: Path, *, parts: int = 5
 ) -> list[Path]:
+    """Split molecule names into approximately equal text files."""
     split_dir.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
     chunk_size = (len(molecule_names) + parts - 1) // parts
@@ -95,6 +99,7 @@ def split_molecule_list(
 
 
 def calculate_protein_energy(receptor_pdb: Path) -> float:
+    """Calculate the receptor MMFF energy for binding-energy subtraction."""
     mol = Chem.rdmolfiles.MolFromPDBFile(str(receptor_pdb))
     if mol is None:
         raise ValueError(f"Could not load enzyme PDB: {receptor_pdb}")
@@ -116,6 +121,7 @@ def run_workflow(
     runs: int = 10,
     apply_drug_likeness_filter: bool = True,
 ) -> list[tuple[str, float]]:
+    """Run preparation, docking, energy analysis, and result extraction."""
     generate_docking_inputs(
         drugs_file,
         prm_template,

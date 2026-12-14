@@ -10,6 +10,7 @@ CASES_FILE = Path(__file__).with_name("cases.json")
 
 
 def load_cases(cases_file: str | Path = CASES_FILE) -> list[dict[str, object]]:
+    """Load RCSB/PubChem example configurations from JSON."""
     with Path(cases_file).open(encoding="utf-8") as stream:
         cases = json.load(stream)
     if not isinstance(cases, list):
@@ -18,6 +19,7 @@ def load_cases(cases_file: str | Path = CASES_FILE) -> list[dict[str, object]]:
 
 
 def download_case(case: dict[str, object], output_dir: str | Path) -> Path:
+    """Download one example PDB and write a one-drug SMILES catalog."""
     case_dir = Path(output_dir) / str(case["name"])
     case_dir.mkdir(parents=True, exist_ok=True)
     pdb_id = str(case["pdb_id"])

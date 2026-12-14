@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "MolecularDockingKit"
-description="A Python package description goes here."
+description = "A Python toolkit for reproducible molecular docking and virtual screening."
 version = "0.0.1"
 readme = "README.md"
 license = { text = "BSD-3" }
@@ -49,9 +49,9 @@ docs = [
 ]
 
 [project.urls]
-repository = "https://github.com/Quantum-Accelerators/MolecularDockingKit"
-documentation = "https://quantum-accelerators.github.io/MolecularDockingKit/"
-changelog = "https://github.com/Quantum-Accelerators/MolecularDockingKit/blob/main/CHANGELOG.md"
+repository = "https://github.com/kumaranu/MolecularDockingKit"
+documentation = "https://kumaranu.github.io/MolecularDockingKit/"
+changelog = "https://github.com/kumaranu/MolecularDockingKit/blob/main/CHANGELOG.md"
 
 [tool.setuptools.package-data]
 MolecularDockingKit = ["py.typed", "examples/cases.json"]
