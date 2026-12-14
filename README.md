@@ -18,6 +18,42 @@ The repository contains scripts and supplementary files necessary for running mo
   - `getEnergy.py`
   - `run_template.slurm`
 
+## Real-world example: virtual screening against a kinase
+
+The repository includes a real-world virtual screening case rather than only a
+toy example:
+
+- [`drugs.txt`](src/MolecularDockingKit/drugs.txt) contains 1,691 generic drug
+  entries, many with SMILES strings, including dasatinib.
+- [`3sxr_dasatinib_removed.pdb`](src/MolecularDockingKit/3sxr_dasatinib_removed.pdb)
+  contains the BMX kinase target from [RCSB PDB 3SXR](https://www.rcsb.org/structure/3SXR)
+  with its original dasatinib ligand removed.
+
+The intended workflow is to screen the candidate drug library against the
+kinase target, rank the candidates by docking score and estimated binding
+energy, and prioritize compounds for further investigation.
+
+```mermaid
+flowchart LR
+    A["Drug catalog<br/>drugs.txt"] --> B["Parse names and SMILES"]
+    B --> C["Generate 3D ligand conformers"]
+    D["BMX kinase target<br/>3SXR, dasatinib removed"] --> E["Prepare receptor"]
+    C --> F["rDock virtual screening"]
+    E --> F
+    F --> G["Docking scores"]
+    F --> H["Ligand + protein geometries"]
+    H --> I["MMFF energy calculations"]
+    G --> J["Rank candidates"]
+    I --> J
+    J --> K["Prioritize compounds for follow-up"]
+```
+
+This example is a computational triage workflow, not proof that a top-ranked
+compound is active. Experimental validation is still required. The full
+`make.bash` workflow additionally requires rDock, Open Babel, rDock parameter
+templates (`prm-template.prm` and `dock.prm`), and, for the parallel energy
+stage, a SLURM environment.
+
 ## Usage
 
 To use MolecularDockingKit, follow these steps:
