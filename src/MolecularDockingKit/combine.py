@@ -12,7 +12,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 
 
-def calculate_energy(file_index: str) -> None:
+def calculate_energy(
+    file_index: str,
+    *,
+    receptor_pdb: str | Path | None = None,
+    input_dir: str | Path | None = None,
+    split_dir: str | Path | None = None,
+) -> None:
     """
     Perform energy calculations for a list of drugs specified in the file indexed by `file_index`.
 
@@ -22,19 +28,28 @@ def calculate_energy(file_index: str) -> None:
     Returns:
         None
     """
-    mol_list_path = (
-        PROJECT_ROOT / "moleculeLists" / "fiveSplits" / f"file{file_index}.txt"
+    split_path = (
+        Path(split_dir)
+        if split_dir is not None
+        else PROJECT_ROOT / "moleculeLists" / "fiveSplits"
     )
+    mol_list_path = split_path / f"file{file_index}.txt"
     mol_list = [
         molecule.strip()
         for molecule in mol_list_path.read_text(encoding="utf-8").splitlines()
         if molecule.strip()
     ]
-    enzyme_file = PACKAGE_DIR / "3sxr_dasatinib_removed.pdb"
-    input_dir = PROJECT_ROOT / "rDock_inputs"
+    enzyme_file = (
+        Path(receptor_pdb)
+        if receptor_pdb is not None
+        else PACKAGE_DIR / "3sxr_dasatinib_removed.pdb"
+    )
+    docking_input_dir = (
+        Path(input_dir) if input_dir is not None else PROJECT_ROOT / "rDock_inputs"
+    )
 
     for ligand_name in mol_list:
-        ligand_dir = input_dir / ligand_name
+        ligand_dir = docking_input_dir / ligand_name
         m1, m2 = load_molecules(
             ligand_dir / f"{ligand_name}_docking_out_sorted.sd", enzyme_file
         )

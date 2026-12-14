@@ -1,0 +1,82 @@
+[
+  {
+    "name": "EGFR-erlotinib",
+    "pdb_id": "1M17",
+    "protein": "EGFR",
+    "drug": "Erlotinib",
+    "pubchem_cid": 176870,
+    "smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC"
+  },
+  {
+    "name": "EGFR-lapatinib",
+    "pdb_id": "1XKK",
+    "protein": "EGFR",
+    "drug": "Lapatinib",
+    "pubchem_cid": 208908,
+    "smiles": "CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl"
+  },
+  {
+    "name": "ER-alpha-4-hydroxytamoxifen",
+    "pdb_id": "3ERT",
+    "protein": "Estrogen receptor alpha",
+    "drug": "4-hydroxytamoxifen",
+    "pubchem_cid": 449459,
+    "smiles": "CCC(=C(C1=CC=C(C=C1)O)C2=CC=C(C=C2)OCCN(C)C)C3=CC=CC=C3"
+  },
+  {
+    "name": "HIV-protease-DMP323",
+    "pdb_id": "1HVR",
+    "protein": "HIV-1 protease",
+    "drug": "DMP323",
+    "pubchem_cid": 72404,
+    "smiles": "C1=CC=C(C=C1)CC2C(C(C(N(C(=O)N2CC3=CC=C(C=C3)CO)CC4=CC=C(C=C4)CO)CC5=CC=CC=C5)O)O"
+  },
+  {
+    "name": "HIV-protease-nelfinavir",
+    "pdb_id": "1OHR",
+    "protein": "HIV-1 protease",
+    "drug": "Nelfinavir",
+    "pubchem_cid": 64143,
+    "smiles": "CC1=C(C=CC=C1O)C(=O)NC(CSC2=CC=CC=C2)C(CN3CC4CCCCC4CC3C(=O)NC(C)(C)C)O"
+  },
+  {
+    "name": "EGFR-TAK-285",
+    "pdb_id": "3POZ",
+    "protein": "EGFR",
+    "drug": "TAK-285",
+    "pubchem_cid": 11620908,
+    "smiles": "CC(C)(CC(=O)NCCN1C=CC2=C1C(=NC=N2)NC3=CC(=C(C=C3)OC4=CC=CC(=C4)C(F)(F)F)Cl)O"
+  },
+  {
+    "name": "ABL1-imatinib",
+    "pdb_id": "2HYY",
+    "protein": "ABL1",
+    "drug": "Imatinib",
+    "pubchem_cid": 5291,
+    "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5"
+  },
+  {
+    "name": "SRC-ruxolitinib",
+    "pdb_id": "4U5J",
+    "protein": "SRC",
+    "drug": "Ruxolitinib",
+    "pubchem_cid": 25126798,
+    "smiles": "C1CCC(C1)C(CC#N)N2C=C(C=N2)C3=C4C=CNC4=NC=N3"
+  },
+  {
+    "name": "KIT-sunitinib",
+    "pdb_id": "3G0E",
+    "protein": "KIT",
+    "drug": "Sunitinib",
+    "pubchem_cid": 5329102,
+    "smiles": "CCN(CC)CCNC(=O)C1=C(NC(=C1C)C=C2C3=C(C=CC(=C3)F)NC2=O)C"
+  },
+  {
+    "name": "COX-2-celecoxib",
+    "pdb_id": "3LN1",
+    "protein": "COX-2",
+    "drug": "Celecoxib",
+    "pubchem_cid": 2662,
+    "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F"
+  }
+]

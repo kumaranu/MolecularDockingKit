@@ -14,7 +14,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 
 
-def generate_docking_inputs() -> None:
+def generate_docking_inputs(
+    drugs_file: str | Path | None = None,
+    prm_template: str | Path | None = None,
+    output_dir: str | Path | None = None,
+    molecule_lists_dir: str | Path | None = None,
+) -> None:
     """
     Generates the xyz coordinates and rDock inputs for drug molecules.
 
@@ -27,20 +32,33 @@ def generate_docking_inputs() -> None:
     """
 
     # Extract names and SMILES for all drug molecules
-    mol_names, smiles = get_smiles_from_file(
-        PACKAGE_DIR / "drugs.txt", PROJECT_ROOT / "moleculeLists"
+    drugs_path = (
+        Path(drugs_file) if drugs_file is not None else PACKAGE_DIR / "drugs.txt"
     )
+    molecule_lists_path = (
+        Path(molecule_lists_dir)
+        if molecule_lists_dir is not None
+        else PROJECT_ROOT / "moleculeLists"
+    )
+    mol_names, smiles = get_smiles_from_file(drugs_path, molecule_lists_path)
 
     # Create a separate directory for docking calculations
-    output_dir = PROJECT_ROOT / "rDock_inputs"
-    output_dir.mkdir(exist_ok=True)
+    docking_output_dir = (
+        Path(output_dir) if output_dir is not None else PROJECT_ROOT / "rDock_inputs"
+    )
+    docking_output_dir.mkdir(parents=True, exist_ok=True)
 
     # Load a prm file template to be edited later for each molecule
-    template = (PROJECT_ROOT / "prm-template.prm").read_text(encoding="utf-8")
+    template_path = (
+        Path(prm_template)
+        if prm_template is not None
+        else PROJECT_ROOT / "prm-template.prm"
+    )
+    template = template_path.read_text(encoding="utf-8")
 
     for i in range(len(mol_names)):
         # Create a separate directory for each drug's calculation
-        molecule_dir = output_dir / mol_names[i]
+        molecule_dir = docking_output_dir / mol_names[i]
         molecule_dir.mkdir(exist_ok=True)
 
         # Generate xyz coordinates from SMILES for the drug molecule
