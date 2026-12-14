@@ -24,7 +24,7 @@ def test_example_cases_contains_ten_online_database_examples() -> None:
         "2HYY",
         "4U5J",
         "3G0E",
-        "5KIR",
+        "3LN1",
     }
     assert all(case["pubchem_cid"] for case in loaded)
     assert all(case["smiles"] for case in loaded)

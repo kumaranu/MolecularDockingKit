@@ -72,11 +72,11 @@
     "smiles": "CCN(CC)CCNC(=O)C1=C(NC(=C1C)C=C2C3=C(C=CC(=C3)F)NC2=O)C"
   },
   {
-    "name": "COX-2-rofecoxib",
-    "pdb_id": "5KIR",
+    "name": "COX-2-celecoxib",
+    "pdb_id": "3LN1",
     "protein": "COX-2",
-    "drug": "Rofecoxib",
-    "pubchem_cid": 5090,
-    "smiles": "CS(=O)(=O)C1=CC=C(C=C1)C2=C(C(=O)OC2)C3=CC=CC=C3"
+    "drug": "Celecoxib",
+    "pubchem_cid": 2662,
+    "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F"
   }
 ]
