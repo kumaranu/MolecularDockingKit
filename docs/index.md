@@ -53,3 +53,17 @@ selectivity, and medicinal-chemistry assessment.
 - Pre-commit hooks
 - GitHub Actions for Python 3.9 and 3.12
 - RCSB/PubChem example downloader
+
+## Publication-quality molecular images
+
+Install the optional visualization dependencies and render the protein and
+active-site figures reproducibly:
+
+```bash
+pip install -e '.[visualization]'
+python -m MolecularDockingKit.rendering \
+  --pdb 3SXR.pdb \
+  --output-dir docs/media
+```
+
+PyMOL is optional; the core docking workflow does not require it.

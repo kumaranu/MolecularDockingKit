@@ -47,6 +47,7 @@ docs = [
     "pillow>=10.0.0",
     "cairosvg>=2.7.1"
 ]
+visualization = ["pillow>=10.0.0", "pymol-open-source>=3.0"]
 
 [project.urls]
 repository = "https://github.com/kumaranu/MolecularDockingKit"

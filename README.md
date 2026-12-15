@@ -4,6 +4,40 @@ MolecularDockingKit is a Python tool designed for molecular docking computations
 
 **[Read the full documentation and API reference](https://kumaranu.github.io/MolecularDockingKit/)**
 
+## Scientific portfolio highlights
+
+This repository demonstrates the capabilities expected in a senior
+computational-chemistry or MLCS role:
+
+- **Chemistry data enablement:** structured RCSB/PubChem example data and a
+  reproducible downloader.
+- **Cheminformatics:** RDKit SMILES parsing, 3D conformers, descriptors,
+  Lipinski triage, similarity-ready molecular representations.
+- **Virtual screening:** target-agnostic rDock workflow with configurable
+  receptor, ligand catalog, templates, and pose count.
+- **Scientific software:** Python CLI, tests, type checks, linting, pre-commit,
+  CI, generated API docs, and GitHub Pages deployment.
+- **Scientific communication:** protein, active-site, molecule, and workflow
+  images with clear limitations and interpretation guidance.
+
+### Recreate the molecular images
+
+The protein and active-site images are generated reproducibly with PyMOL:
+
+```bash
+pip install -e '.[visualization]'
+python -m MolecularDockingKit.rendering \
+  --pdb 3SXR.pdb \
+  --output-dir docs/media
+```
+
+The command renders the ribbon protein and a labeled active-site close-up.
+The source PDB should contain the co-crystal ligand for the active-site image.
+
+The current project intentionally separates docking from clinical claims.
+The next scientific milestone is a validated redocking benchmark with RMSD,
+pose success rate, and known-active enrichment.
+
 ## Overview
 
 The repository contains scripts and supplementary files necessary for running molecular docking simulations and analyzing the output data. Below is a brief overview of the main components:
