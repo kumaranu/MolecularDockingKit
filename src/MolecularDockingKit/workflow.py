@@ -137,10 +137,10 @@ def run_workflow(
     scores = extract_scores(output_dir)
     molecule_names = [name for name, _ in scores]
     split_dir = molecule_lists_dir / "fiveSplits"
-    split_molecule_list(molecule_names, split_dir)
-    for index in range(5):
+    split_paths = split_molecule_list(molecule_names, split_dir)
+    for split_path in split_paths:
         calculate_energy(
-            f"{index:03d}",
+            split_path.stem.removeprefix("file"),
             receptor_pdb=receptor_pdb,
             input_dir=output_dir,
             split_dir=split_dir,

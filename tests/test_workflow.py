@@ -46,7 +46,10 @@ def test_run_workflow_uses_parameterized_paths(monkeypatch, tmp_path: Path) -> N
         workflow, "run_rdock", lambda **kwargs: calls.append(("rdock", kwargs))
     )
     monkeypatch.setattr(workflow, "extract_scores", lambda _path: [("molecule", -8.0)])
-    monkeypatch.setattr(workflow, "split_molecule_list", lambda *_args, **_kwargs: [])
+    split_path = tmp_path / "file000.txt"
+    monkeypatch.setattr(
+        workflow, "split_molecule_list", lambda *_args, **_kwargs: [split_path]
+    )
     monkeypatch.setattr(
         workflow,
         "calculate_energy",
@@ -73,3 +76,7 @@ def test_run_workflow_uses_parameterized_paths(monkeypatch, tmp_path: Path) -> N
         "generate",
         (drugs_file, prm_template, output_dir, molecule_lists_dir, True),
     )
+    assert calls[-2][0] == "energy"
+    energy_call = calls[-2][1]
+    assert isinstance(energy_call, tuple)
+    assert energy_call[0] == ("000",)
