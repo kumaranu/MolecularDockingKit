@@ -34,6 +34,16 @@ python -m MolecularDockingKit.rendering \
 The command renders the ribbon protein and a labeled active-site close-up.
 The source PDB should contain the co-crystal ligand for the active-site image.
 
+To generate only the small-molecule candidate sheet, no PDB is required:
+
+```bash
+python -m MolecularDockingKit.rendering \
+  --drugs-file src/MolecularDockingKit/drugs.txt \
+  --molecule-sheet-output docs/media/small-molecule-candidates.png \
+  --molecule-limit 20 \
+  --molecule-columns 5
+```
+
 The current project intentionally separates docking from clinical claims.
 The next scientific milestone is a validated redocking benchmark with RMSD,
 pose success rate, and known-active enrichment.
