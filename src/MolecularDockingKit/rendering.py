@@ -117,6 +117,7 @@ def render_active_site(
     chain: str = "A",
     ligand_residue: str = "1N1",
     pocket_radius: float = 8.0,
+    residue_labels: dict[int, str] | None = None,
 ) -> None:
     """Render a zoomed active-site image with ligand and nearby residues."""
     from pymol import cmd  # noqa: PLC0415
@@ -142,12 +143,13 @@ def render_active_site(
     cmd.show("sticks", "pocket")
     cmd.set("stick_radius", 0.08, "pocket")
     cmd.color("lightblue", "pocket")
-    for residue, label in (
-        (445, "Lys445"),
-        (489, "Thr489"),
-        (490, "Met490"),
-        (555, "Phe555"),
-    ):
+    labels = residue_labels or {
+        445: "Lys445",
+        489: "Thr489",
+        490: "Met490",
+        555: "Phe555",
+    }
+    for residue, label in labels.items():
         cmd.label(f"chain {chain} and resi {residue} and name CA", f'"{label}"')
     cmd.set("label_size", 18)
     cmd.set("label_color", "black")

@@ -55,10 +55,3 @@ def calculate_energy_components(
     ligand_energy = e_combined[0] - e_combined[1]
     binding_energy = ligand_energy - e_protein
     return ligand_energy, binding_energy
-
-
-# Example usage
-if __name__ == "__main__":
-    molList = ["mol1", "mol2"]  # Example list of molecules
-    proteinEnergy = 10.0  # Example protein energy
-    calculate_binding_energy(molList, proteinEnergy)

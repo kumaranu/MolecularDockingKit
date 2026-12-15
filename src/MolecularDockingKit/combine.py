@@ -50,27 +50,29 @@ def calculate_energy(
 
     for ligand_name in mol_list:
         ligand_dir = docking_input_dir / ligand_name
-        m1, m2 = load_molecules(
+        ligand, protein = load_molecules(
             ligand_dir / f"{ligand_name}_docking_out_sorted.sd", enzyme_file
         )
 
         # Generate the ligand + protein geometry
-        combo = Chem.CombineMols(m1, m2)
-        combo = Chem.AddHs(combo, addCoords=True)
-        Chem.rdmolfiles.MolToPDBFile(combo, str(ligand_dir / "combo.pdb"))
+        combined = Chem.CombineMols(ligand, protein)
+        combined = Chem.AddHs(combined, addCoords=True)
+        Chem.rdmolfiles.MolToPDBFile(combined, str(ligand_dir / "combo.pdb"))
 
         # Calculate the energy for the (ligand + protein) geometry
-        res = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
-            combo, maxIters=0, numThreads=0
+        combined_result = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
+            combined, maxIters=0, numThreads=0
         )
 
         # Calculate the energies for the ligand only geometry
-        res1 = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
-            m1, maxIters=0, numThreads=0
+        ligand_result = AllChem.MMFFOptimizeMoleculeConfs(  # type: ignore[attr-defined]
+            ligand, maxIters=0, numThreads=0
         )
 
         # Save the combined and ligand-only energies in a file
-        np.savetxt(ligand_dir / "energies.txt", [res[0][1], res1[0][1]])
+        np.savetxt(
+            ligand_dir / "energies.txt", [combined_result[0][1], ligand_result[0][1]]
+        )
 
 
 def load_molecules(
@@ -90,11 +92,11 @@ def load_molecules(
     mols = list(suppl)
     if not mols or mols[-1] is None:
         raise ValueError(f"No valid molecule found in {ligand_file}")
-    m1 = mols[-1]
-    m2 = Chem.rdmolfiles.MolFromPDBFile(str(enzyme_file))
-    if m2 is None:
+    ligand = mols[-1]
+    protein = Chem.rdmolfiles.MolFromPDBFile(str(enzyme_file))
+    if protein is None:
         raise ValueError(f"Could not load enzyme PDB: {enzyme_file}")
-    return m1, m2
+    return ligand, protein
 
 
 # Example usage

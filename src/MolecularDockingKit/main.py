@@ -52,21 +52,8 @@ def generate_docking_inputs(
     if apply_drug_likeness_filter:
         mol_names, smiles, properties = filter_drug_candidates(mol_names, smiles)
         molecule_lists_path.mkdir(parents=True, exist_ok=True)
-        report_lines = [
-            (
-                "name,molecular_weight,logp,hbd,hba,tpsa,rotatable_bonds,"
-                "lipinski_violations,passes_lipinski"
-            )
-        ]
-        report_lines.extend(
-            f"{name},{prop.molecular_weight:.3f},{prop.logp:.3f},"
-            f"{prop.hbd},{prop.hba},{prop.tpsa:.3f},"
-            f"{prop.rotatable_bonds},{prop.lipinski_violations},"
-            f"{prop.passes_lipinski}"
-            for name, prop in zip(all_names, properties)
-        )
-        (molecule_lists_path / "drug_properties.csv").write_text(
-            "\n".join(report_lines), encoding="utf-8"
+        write_drug_properties_report(
+            molecule_lists_path / "drug_properties.csv", all_names, properties
         )
 
     # Create a separate directory for docking calculations
@@ -83,20 +70,38 @@ def generate_docking_inputs(
     )
     template = template_path.read_text(encoding="utf-8")
 
-    for i in range(len(mol_names)):
+    for name, candidate_smiles in zip(mol_names, smiles):
         # Create a separate directory for each drug's calculation
-        molecule_dir = docking_output_dir / mol_names[i]
+        molecule_dir = docking_output_dir / name
         molecule_dir.mkdir(exist_ok=True)
 
         # Generate xyz coordinates from SMILES for the drug molecule
         # and write to a file in the sdf format
-        xyz_from_smiles(smiles[i], molecule_dir / mol_names[i])
+        xyz_from_smiles(candidate_smiles, molecule_dir / name)
 
         # Generate prm file using the loaded template
-        prm_content = template.replace("YYYYY", mol_names[i])
-        (molecule_dir / f"{mol_names[i]}_rdock.prm").write_text(
-            prm_content, encoding="utf-8"
+        prm_content = template.replace("YYYYY", name)
+        (molecule_dir / f"{name}_rdock.prm").write_text(prm_content, encoding="utf-8")
+
+
+def write_drug_properties_report(
+    output_path: Path, names: list[str], properties: list[DrugProperties]
+) -> None:
+    """Write molecule descriptors and Lipinski-pass status as CSV."""
+    report_lines = [
+        (
+            "name,molecular_weight,logp,hbd,hba,tpsa,rotatable_bonds,"
+            "lipinski_violations,passes_lipinski"
         )
+    ]
+    report_lines.extend(
+        f"{name},{prop.molecular_weight:.3f},{prop.logp:.3f},"
+        f"{prop.hbd},{prop.hba},{prop.tpsa:.3f},"
+        f"{prop.rotatable_bonds},{prop.lipinski_violations},"
+        f"{prop.passes_lipinski}"
+        for name, prop in zip(names, properties)
+    )
+    output_path.write_text("\n".join(report_lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
