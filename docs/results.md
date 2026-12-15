@@ -3,6 +3,9 @@
 The workflow produces both a candidate shortlist and supporting descriptors.
 Use the files together rather than treating one docking score as a final answer.
 
+The workflow writes reports in the selected output directories. It does not
+automatically perform experimental validation or ADMET prediction.
+
 ## Candidate report
 
 `all_scores.txt` contains one line per successfully docked molecule:

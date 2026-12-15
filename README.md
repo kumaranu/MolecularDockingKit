@@ -4,6 +4,26 @@ MolecularDockingKit is a Python tool designed for molecular docking computations
 
 **[Read the full documentation and API reference](https://kumaranu.github.io/MolecularDockingKit/)**
 
+## Installation
+
+MolecularDockingKit is not currently published on PyPI. Clone this repository
+and install it locally from the repository root:
+
+```bash
+git clone https://github.com/kumaranu/MolecularDockingKit.git
+cd MolecularDockingKit
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+```
+
+The core workflow requires rDock and Open Babel executables on `PATH`.
+`prm-template.prm` and `dock.prm` are user-provided rDock parameter files.
+
+See the [installation guide](https://kumaranu.github.io/MolecularDockingKit/installation.html)
+for optional extras and verification commands.
+
 ## Scientific portfolio highlights
 
 This repository demonstrates the capabilities expected in a senior
