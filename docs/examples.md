@@ -3,6 +3,9 @@
 The package includes ten RCSB/PubChem configurations covering kinase,
 protease, nuclear-receptor, and cyclooxygenase targets.
 
+Install the repository locally first as described in
+[Installation](installation.md).
+
 Download them with:
 
 ```bash

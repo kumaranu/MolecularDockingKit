@@ -4,13 +4,13 @@ site_description: >-
   Python molecular-docking workflow with RDKit preparation, rDock screening,
   energy analysis, and reproducible drug-discovery examples.
 site_url: https://kumaranu.github.io/MolecularDockingKit/
-not_in_nav: |
-  example_docs/**
 nav:
   - Home: index.md
+  - Installation: installation.md
   - Workflow: workflow.md
   - Results: results.md
   - Examples: examples.md
+  - Testing: testing.md
   - API Reference: reference/
 
 repo_url: https://github.com/kumaranu/MolecularDockingKit/

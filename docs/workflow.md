@@ -24,6 +24,9 @@ MMFF energy estimate
 Ranked candidate shortlist
 ```
 
+The CLI is installed from a local clone; the package is not yet on PyPI. See
+[Installation](installation.md).
+
 ## Inputs
 
 - `--drugs-file`: tab-separated names and SMILES.
@@ -33,6 +36,7 @@ Ranked candidate shortlist
 - `--output-dir`: generated docking directories.
 - `--molecule-list-dir`: split-list and property-report directory.
 - `--runs`: rDock poses per candidate.
+- `--skip-drug-likeness-filter`: retain every valid SMILES candidate.
 
 ## Outputs
 
@@ -42,6 +46,9 @@ Ranked candidate shortlist
 - `energies.txt` for combined and ligand-only energies.
 - `moleculeLists/drug_properties.csv` with RDKit descriptors.
 - `all_scores.txt` with ranked docking scores.
+
+The workflow requires `babel`, `rbcavity`, and `rbdock` on `PATH`. It also
+requires user-provided rDock parameter files.
 
 For a detailed explanation of report fields and scientific interpretation,
 see the [results guide](results.md).

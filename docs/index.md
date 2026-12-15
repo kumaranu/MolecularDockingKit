@@ -1,50 +1,44 @@
 # MolecularDockingKit
 
-MolecularDockingKit is a Python workflow for reproducible, target-agnostic
-virtual screening. It combines RDKit molecule preparation, rDock docking,
-Lipinski drug-likeness triage, MMFF energy analysis, and ranked result output.
+MolecularDockingKit is a Python virtual-screening toolkit for preparing
+small-molecule candidates, docking them against a receptor with rDock,
+calculating simple MMFF energy terms, and ranking the results.
 
-[View the workflow guide](workflow.md) | [Explore example cases](examples.md)
-| [Browse the API reference](https://kumaranu.github.io/MolecularDockingKit/reference/MolecularDockingKit/workflow.html)
+The repository is designed for reproducible computational triage. It is not a
+clinical prediction tool or a substitute for experimental validation.
 
-## Why this project
+## Start here
 
-The repository demonstrates a complete computational drug-discovery triage
-pipeline rather than isolated helper functions:
+- [Install from a local clone](installation.md)
+- [Understand the workflow](workflow.md)
+- [Interpret generated reports](results.md)
+- [Download example receptor/drug cases](examples.md)
+- [Run tests and quality checks](testing.md)
+- [Browse the Python API](https://kumaranu.github.io/MolecularDockingKit/reference/MolecularDockingKit/workflow.html)
 
-1. Parse names and SMILES from a drug catalog.
-2. Generate 3D ligand conformers with RDKit.
-3. Apply a configurable Lipinski Rule-of-Five filter.
-4. Prepare a receptor PDB for rDock with Open Babel.
-5. Run rDock and extract docking scores.
-6. Calculate ligand-only and combined MMFF energies.
-7. Write a ranked shortlist and a machine-readable property report.
+## What the toolkit does
 
-The workflow is target-agnostic. The bundled 3SXR BMX kinase example is a
-demonstration; the same CLI accepts other receptor PDB files and drug catalogs.
-
-## Quick start
-
-```bash
-pip install -e '.[dev]'
-molecular-docking-kit \
-  --drugs-file drugs.txt \
-  --receptor-pdb receptor.pdb \
-  --prm-template prm-template.prm \
-  --dock-prm dock.prm
-```
-
-The workflow requires rDock and Open Babel executables. Use
-`--skip-drug-likeness-filter` to retain every valid SMILES candidate.
+1. Reads molecule names and SMILES strings from a text catalog.
+2. Generates 3D ligand conformers with RDKit.
+3. Applies an optional Lipinski Rule-of-Five triage.
+4. Converts a receptor PDB to MOL2 with Open Babel.
+5. Runs rDock for each candidate.
+6. Extracts docking scores and ligand/protein geometries.
+7. Calculates ligand-only and combined MMFF energies.
+8. Writes ranked scores and descriptor reports.
 
 ## Scientific scope
 
-This project is a computational triage tool, not a clinical or experimental
-prediction. Docking scores and MMFF estimates must be interpreted together with
-pose inspection, experimental validation, and later ADMET, toxicity,
-selectivity, and medicinal-chemistry assessment.
+The workflow supports candidate prioritization and method development. Docking
+scores are ranking values, not experimental binding affinities. MMFF energy
+terms depend on the selected pose, receptor preparation, protonation, and
+force-field settings.
 
-## Quality and reproducibility
+For a scientific conclusion, inspect poses, compare multiple candidates,
+review medicinal-chemistry properties, and validate promising compounds
+experimentally.
+
+## Repository quality
 
 - Unit, integration, and online-example tests
 - Ruff linting and formatting
@@ -52,28 +46,4 @@ selectivity, and medicinal-chemistry assessment.
 - mypy type checking
 - Pre-commit hooks
 - GitHub Actions for Python 3.9 and 3.12
-- RCSB/PubChem example downloader
-
-## Publication-quality molecular images
-
-Install the optional visualization dependencies and render the protein and
-active-site figures reproducibly:
-
-```bash
-pip install -e '.[visualization]'
-python -m MolecularDockingKit.rendering \
-  --pdb 3SXR.pdb \
-  --output-dir docs/media
-```
-
-PyMOL is optional; the core docking workflow does not require it.
-
-For the small-molecule sheet only, no PDB is needed:
-
-```bash
-python -m MolecularDockingKit.rendering \
-  --drugs-file src/MolecularDockingKit/drugs.txt \
-  --molecule-sheet-output docs/media/small-molecule-candidates.png \
-  --molecule-limit 20 \
-  --molecule-columns 5
-```
+- Generated API documentation
