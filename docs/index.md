@@ -67,3 +67,13 @@ python -m MolecularDockingKit.rendering \
 ```
 
 PyMOL is optional; the core docking workflow does not require it.
+
+For the small-molecule sheet only, no PDB is needed:
+
+```bash
+python -m MolecularDockingKit.rendering \
+  --drugs-file src/MolecularDockingKit/drugs.txt \
+  --molecule-sheet-output docs/media/small-molecule-candidates.png \
+  --molecule-limit 20 \
+  --molecule-columns 5
+```
