@@ -56,7 +56,7 @@ def render_molecule_sheet(
         panel = ImageOps.contain(panel, (560, 400))
         panel_canvas = Image.new("RGB", (panel_width, panel_height), (248, 250, 252))
         panel_canvas.paste(panel, ((panel_width - panel.width) // 2, 20))
-        font = ImageFont.load_default(size=164)
+        font = ImageFont.load_default(size=50)
         draw = ImageDraw.Draw(panel_canvas)
         text_bbox = draw.textbbox((0, 0), name, font=font)
         text_width = text_bbox[2] - text_bbox[0]
